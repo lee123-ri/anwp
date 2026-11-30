@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ANWP 工作台</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <div class="brand">ANWP <span>两人 + Agent 工作底座</span></div>
+    <div class="meta" id="generated"></div>
+  </header>
+  <main>
+    <div class="toolbar">
+      <nav class="tabs" id="tabs">
+        <button class="tab active" data-tab="board">任务板</button>
+        <button class="tab" data-tab="decisions">决定账本</button>
+        <button class="tab" data-tab="solutions">经验卡</button>
+      </nav>
+      <input id="search" type="search" placeholder="搜索任务、决定、经验卡" autocomplete="off">
+    </div>
+    <section id="view-board" class="view"></section>
+    <section id="view-decisions" class="view hidden"></section>
+    <section id="view-solutions" class="view hidden"></section>
+  </main>
+  <footer>
+    <span>真源是 Markdown，本页只读。</span>
+    <a id="repo-link" href="https://github.com/lee123-ri/anwp" target="_blank" rel="noopener">仓库</a>
+  </footer>
+  <script src="app.js"></script>
+</body>
+</html>
