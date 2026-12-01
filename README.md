@@ -29,6 +29,23 @@ python3 -m http.server 8000            # 本地预览
 | 跑某任务的验收 | `python3 scripts/accept.py T-001` |
 | 本地预览网页 | `python3 -m http.server 8000` |
 
+## 命令行入口（本地自搓的控制层）
+
+所有入口共用 `core.py`，CLI 只是第一个适配器：
+
+```bash
+python3 adapters/cli.py doctor
+python3 adapters/cli.py add "写一份交付清单" --agent echo --accept "true" --artifact docs/delivery.md
+python3 adapters/cli.py status
+python3 adapters/cli.py run T-003
+```
+
+`--agent echo` 是干跑，不消耗模型额度；换成 `codex` / `claude` / `gemini` 即调本机已登录的 CLI。执行会在隔离目录里进行（有 git 时用 worktree，没有时用目录副本），验收走 `scripts/accept.py`，通过后任务移到「待验收」，不会自动合并。
+
+自测：`python3 -m unittest tests/test_core.py -v`
+
+以后接网页或 Telegram，只加 `adapters/web.py` / `adapters/telegram.py`，`core.py` 不动。
+
 ## 设计取舍
 
 - 不用数据库、不用后端：Markdown 是唯一真源，JSON 只是只读快照。
