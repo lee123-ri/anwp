@@ -1,0 +1,57 @@
+{
+  "generated_at": "2026-11-30T05:51:09+00:00",
+  "repo": "https://github.com/lee123-ri/anwp",
+  "tasks": [
+    {
+      "id": "T-001",
+      "title": "明确首个服务交付样例",
+      "status": "待认领",
+      "owner": "未认领",
+      "accept": "test -f docs/product-brief.md",
+      "artifact": "docs/product-brief.md"
+    },
+    {
+      "id": "T-002",
+      "title": "定义一次交付的验收清单模板",
+      "status": "待认领",
+      "owner": "未认领",
+      "accept": "test -f templates/delivery-checklist.md",
+      "artifact": "templates/delivery-checklist.md"
+    },
+    {
+      "id": "T-000",
+      "title": "搭起两人 + Agent 工作底座",
+      "status": "已完成",
+      "owner": "lee",
+      "accept": "python3 scripts/check.py",
+      "artifact": "AGENTS.md"
+    }
+  ],
+  "decisions": [
+    {
+      "id": "D-001",
+      "date": "2026-11-30",
+      "title": "工作台采用静态网页 + JSON 快照",
+      "context": "lee 和 zzc 都需要一眼看到任务、决定和经验卡，但不想引入后端和数据库。",
+      "decision": "Markdown 是唯一真源；`scripts/build_data.py` 生成只读的 `data/workbench.json`，静态网页读取它。",
+      "supersedes": "无"
+    },
+    {
+      "id": "D-002",
+      "date": "2026-11-30",
+      "title": "提交必须署名",
+      "context": "两人 + Agent 共用仓库，事后要能分清是谁产出的。",
+      "decision": "提交 trailer 强制 `Actor: lee|zzc|agent:<name>`，由 `.githooks/commit-msg` 拒绝不署名提交。",
+      "supersedes": "无"
+    }
+  ],
+  "solutions": [
+    {
+      "id": "2026-11-30-git-proxy-fallback",
+      "title": "2026-11-30-git-proxy-fallback",
+      "lesson": "本地 git 代理挂掉时，先用 GitHub contents API 提交，再把仓库解包回本地，别在代理上耗时间。",
+      "task": "T-000",
+      "path": "docs/solutions/2026-11-30-git-proxy-fallback.md"
+    }
+  ]
+}

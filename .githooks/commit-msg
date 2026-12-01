@@ -1,0 +1,8 @@
+#!/bin/sh
+message_file="$1"
+if ! grep -Eq '^Actor: (lee|zzc|agent:[A-Za-z0-9_-]+)$' "$message_file"; then
+  echo "拒绝提交：缺少 Actor trailer。" >&2
+  echo "格式示例：Actor: lee / Actor: zzc / Actor: agent:codex" >&2
+  exit 1
+fi
+exit 0
