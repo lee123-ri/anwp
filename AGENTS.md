@@ -10,6 +10,7 @@
 - `docs/solutions/`：每次收工写回的经验卡，一句话教训
 - `templates/`：任务卡 / 决定 / 经验卡模板
 - `scripts/`：数据快照、验收、校验、钩子安装
+- `core.py` + `adapters/cli.py`：控制层与第一个入口；网页/Telegram 以后只加适配器
 - `index.html` + `app.js` + `style.css`：只读网页，数据来自 `data/workbench.json`
 
 ## 开工流程

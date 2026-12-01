@@ -18,3 +18,5 @@ jobs:
         run: python3 scripts/check.py
       - name: 生成网页快照
         run: python3 scripts/build_data.py
+      - name: 控制层自测
+        run: python3 -m unittest tests/test_core.py -v
